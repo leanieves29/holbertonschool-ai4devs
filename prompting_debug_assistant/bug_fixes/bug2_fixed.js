@@ -17,6 +17,7 @@ const tests = [
   { input: [-8, -3, -12], expected: -3 },
   { input: [5], expected: 5 },
   { input: [-1, -1], expected: -1 },
+  { input: [], expected: undefined }
 ];
 
 for (const test of tests) {

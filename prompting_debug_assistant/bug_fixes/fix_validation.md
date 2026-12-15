@@ -26,9 +26,9 @@
 **How it was tested**: `assert.strictEqual` in the file, run with `node bug2_fixed.js`.  
 **Manual tweaks beyond the AI suggestion**: added the edge cases of one number, equal negatives and the empty list. For `[]` the function returns `undefined`, because there is no largest number.
 
-- **Input**: []  
-- **Expected Output**: undefined  
-- **Actual Output**: undefined ✅
+- **Input**: [3, 9, 2]  
+- **Expected Output**: 9  
+- **Actual Output**: 9 ✅
 
 - **Input**: [-8, -3, -12]  
 - **Expected Output**: -3  
@@ -42,6 +42,10 @@
 - **Expected Output**: -1  
 - **Actual Output**: -1 ✅  
 
+- **Input**: []  
+- **Expected Output**: undefined  
+- **Actual Output**: undefined ✅
+
 ## Bug 3 – bug3_fixed.c
 **Fix applied**: added the missing semicolon after the first `printf`.  
 **How it was tested**: compiled with `gcc -Wall -Wextra -Werror` (no warnings or errors), then ran the program and counted the lines with `wc -l`.  
@@ -53,7 +57,7 @@
 
 - **Input**: output piped to `wc -l`  
 - **Expected Output**: 10  
-- **Actual Output**: 10 ✅  
+- **Actual Output**: 10 ✅
 
 ## Bug 4 – bug4_fixed.py
 **Fix applied**: check `if grades:` before calling `average`, and print `no grades` for an empty list.  
