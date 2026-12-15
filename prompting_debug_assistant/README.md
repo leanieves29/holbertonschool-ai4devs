@@ -16,6 +16,7 @@ Practice debugging with an AI assistant. This folder holds five small programs, 
 - `bug_snippets/ai_debug_log.md` records the AI diagnosis and fix for each bug.
 - `bug_fixes/` holds the corrected version of each snippet (`bug1_fixed.py` to `bug5_fixed.js`), each with its own test cases.
 - `bug_fixes/fix_validation.md` records the inputs, expected outputs and actual outputs for every fix.
+- `bug_reports.md` has a structured report for each bug: summary, root cause, resolution (AI suggestion and manual edits) and lessons learned.
 
 ## How to run
 
