@@ -51,9 +51,25 @@
 **How it was tested**: compiled with `gcc -Wall -Wextra -Werror` (no warnings or errors), then ran the program and counted the lines with `wc -l`.  
 **Manual tweaks beyond the AI suggestion**: none.  
 
-- **Input**: none (the program takes no input)  
-- **Expected Output**: 10 lines, from `1 is odd` to `10 is even`  
-- **Actual Output**: 10 lines, from `1 is odd` to `10 is even` ✅  
+- **Input**: compile with `gcc -Wall -Wextra -Werror bug3_fixed.c`  
+- **Expected Output**: no warnings and no errors  
+- **Actual Output**: the compiler printed nothing ✅  
+
+- **Input**: loop value i = 1  
+- **Expected Output**: 1 is odd  
+- **Actual Output**: 1 is odd ✅  
+
+- **Input**: loop value i = 2  
+- **Expected Output**: 2 is even  
+- **Actual Output**: 2 is even ✅  
+
+- **Input**: loop value i = 9  
+- **Expected Output**: 9 is odd  
+- **Actual Output**: 9 is odd ✅  
+
+- **Input**: loop value i = 10  
+- **Expected Output**: 10 is even  
+- **Actual Output**: 10 is even ✅
 
 - **Input**: output piped to `wc -l`  
 - **Expected Output**: 10  
