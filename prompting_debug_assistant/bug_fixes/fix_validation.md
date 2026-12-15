@@ -24,11 +24,11 @@
 ## Bug 2 – bug2_fixed.js
 **Fix applied**: `let largest = 0;` changed to `let largest = numbers[0];`.  
 **How it was tested**: `assert.strictEqual` in the file, run with `node bug2_fixed.js`.  
-**Manual tweaks beyond the AI suggestion**: added the edge cases of one number and equal negatives. The empty list `[]` is not tested.  
+**Manual tweaks beyond the AI suggestion**: added the edge cases of one number, equal negatives and the empty list. For `[]` the function returns `undefined`, because there is no largest number.
 
-- **Input**: [3, 9, 2]  
-- **Expected Output**: 9  
-- **Actual Output**: 9 ✅  
+- **Input**: []  
+- **Expected Output**: undefined  
+- **Actual Output**: undefined ✅
 
 - **Input**: [-8, -3, -12]  
 - **Expected Output**: -3  
