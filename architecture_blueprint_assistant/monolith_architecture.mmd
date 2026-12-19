@@ -1,0 +1,12 @@
+graph TD
+  A["Frontend App (iOS, Android, Web Dashboard)"] --> B["Backend Monolith (EcoRide)"]
+  B --> C["Authentication Module"]
+  B --> D["Ride Matching Module"]
+  B --> E["Carbon Tracking and Rewards Module"]
+  B --> F["Group Ride Coordination Module"]
+  B --> G["Payments Module"]
+  B --> H["Driver Verification and Ratings Module"]
+  B --> I["Notification Service"]
+  B --> J[("Central Database")]
+  G --> K["External Payment Gateway"]
+  D --> L["External Mapping Service"]
