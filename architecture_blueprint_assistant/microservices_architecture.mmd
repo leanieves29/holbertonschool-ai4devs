@@ -1,0 +1,30 @@
+graph TD
+  A["API Gateway"] --> B["Auth Service"]
+  A --> C["Ride Matching Service"]
+  A --> D["Carbon and Rewards Service"]
+  A --> E["Group Ride Service"]
+  A --> F["Payment Service"]
+  A --> G["Driver Verification and Ratings Service"]
+  A --> H["Notification Service"]
+  A --> I["Analytics and Reporting Service"]
+
+  B --> B1[("Auth DB")]
+  C --> C1[("Ride DB")]
+  D --> D1[("Carbon DB")]
+  E --> E1[("Group Ride DB")]
+  F --> F1[("Payment DB")]
+  G --> G1[("Driver DB")]
+  H --> H1[("Notification DB")]
+  I --> I1[("Analytics DB")]
+
+  C -->|"REST: get driver status"| G
+  C -->|"REST: get carbon score"| D
+  E -->|"REST: find matches"| C
+  C -->|"ride events"| Q["Message Queue"]
+  F -->|"payment events"| Q
+  G -->|"rating events"| Q
+  Q -->|"alerts"| H
+  Q -->|"trip data"| D
+  Q -->|"usage data"| I
+  C --> X1["External Mapping Service"]
+  F --> X2["External Payment Gateway"]
