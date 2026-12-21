@@ -592,8 +592,7 @@
           "price": {
             "type": "number",
             "format": "float",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 0.01,
             "example": 199.99
           },
           "stock": {
@@ -647,8 +646,7 @@
           "price": {
             "type": "number",
             "format": "float",
-            "minimum": 0,
-            "exclusiveMinimum": true,
+            "minimum": 0.01,
             "example": 199.99
           },
           "stock": {
@@ -679,8 +677,7 @@
           "price": {
             "type": "number",
             "format": "float",
-            "minimum": 0,
-            "exclusiveMinimum": true
+            "minimum": 0.01
           }
         }
       },
