@@ -1,0 +1,963 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Inventory API",
+    "description": "REST API for e-commerce inventory management. It lets developers create\nand maintain products, track stock levels, and lets analysts search\nproducts and generate stock reports.\n",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "Local development server"
+    },
+    {
+      "url": "https://api.inventory.example.com/api/v1",
+      "description": "Production server (HTTPS only)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Products",
+      "description": "Create, read, update, search and deactivate products"
+    },
+    {
+      "name": "Stock",
+      "description": "Stock quantities, availability and low-stock alerts"
+    },
+    {
+      "name": "Reports",
+      "description": "Inventory summaries for analysts"
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "List all products",
+        "description": "Returns active products, one page at a time. Inactive products are not listed.",
+        "operationId": "listProducts",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Create a product",
+        "operationId": "createProduct",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Product created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/products/search": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Search products",
+        "description": "Finds active products by name, category and price range. All filters are optional and can be combined.",
+        "operationId": "searchProducts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Text to look for in the product name",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "description": "Only products in this category",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "minPrice",
+            "description": "Only products priced at or above this value",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "maxPrice",
+            "description": "Only products priced at or below this value",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/products/low-stock": {
+      "get": {
+        "tags": [
+          "Stock"
+        ],
+        "summary": "Get low-stock products",
+        "description": "Returns active products whose stock is below the threshold.",
+        "operationId": "getLowStockProducts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "threshold",
+            "description": "Products with stock below this number are returned",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/products/{productId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProductId"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Get a product by ID",
+        "operationId": "getProductById",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Update product details",
+        "description": "Changes details such as name, description, category or price. Stock is changed with the stock endpoint.",
+        "operationId": "updateProduct",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Deactivate a product",
+        "description": "Marks the product as inactive instead of erasing it, so reports keep their history.",
+        "operationId": "deleteProduct",
+        "responses": {
+          "204": {
+            "description": "Product deactivated"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/products/{productId}/stock": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProductId"
+        }
+      ],
+      "patch": {
+        "tags": [
+          "Stock"
+        ],
+        "summary": "Update stock quantity",
+        "description": "Sets the available stock of a product. The quantity cannot be negative.",
+        "operationId": "updateStock",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stock updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/products/{productId}/availability": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ProductId"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Stock"
+        ],
+        "summary": "Check stock availability",
+        "description": "Tells whether the product has enough stock for the requested quantity.",
+        "operationId": "checkStockAvailability",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "quantity",
+            "required": true,
+            "description": "Number of units needed",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockAvailability"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/reports/inventory": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Generate an inventory report",
+        "description": "Returns a summary of product quantities and inventory status.",
+        "operationId": "generateInventoryReport",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "threshold",
+            "description": "Stock level below which a product counts as low stock",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Send a JSON Web Token in the Authorization header as \"Bearer <token>\"."
+      }
+    },
+    "parameters": {
+      "ProductId": {
+        "in": "path",
+        "name": "productId",
+        "required": true,
+        "description": "Unique ID of the product",
+        "schema": {
+          "type": "string",
+          "example": "prod_123abc"
+        }
+      },
+      "Page": {
+        "in": "query",
+        "name": "page",
+        "description": "Page number, starting at 1",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "Limit": {
+        "in": "query",
+        "name": "limit",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 10
+        }
+      }
+    },
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "price",
+          "stock",
+          "isActive"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "example": "prod_123abc"
+          },
+          "sku": {
+            "type": "string",
+            "description": "Stock Keeping Unit, unique for each product",
+            "example": "WBH-001"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Wireless Bluetooth Headphones"
+          },
+          "description": {
+            "type": "string",
+            "example": "Over-ear headphones with 30 hours of battery life"
+          },
+          "category": {
+            "type": "string",
+            "example": "Electronics"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "example": 199.99
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 50
+          },
+          "isActive": {
+            "type": "boolean",
+            "readOnly": true,
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "ProductCreate": {
+        "type": "object",
+        "required": [
+          "name",
+          "sku",
+          "price",
+          "stock"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "example": "WBH-001"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Wireless Bluetooth Headphones"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "example": "Electronics"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "example": 199.99
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 50
+          }
+        }
+      },
+      "ProductUpdate": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "exclusiveMinimum": true
+          }
+        }
+      },
+      "StockUpdate": {
+        "type": "object",
+        "required": [
+          "stock"
+        ],
+        "properties": {
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "New available quantity",
+            "example": 75
+          }
+        }
+      },
+      "StockAvailability": {
+        "type": "object",
+        "required": [
+          "productId",
+          "requested",
+          "available",
+          "isAvailable"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "example": "prod_123abc"
+          },
+          "requested": {
+            "type": "integer",
+            "example": 5
+          },
+          "available": {
+            "type": "integer",
+            "example": 50
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "InventoryReport": {
+        "type": "object",
+        "required": [
+          "generatedAt",
+          "totalProducts",
+          "totalUnitsInStock",
+          "totalInventoryValue",
+          "outOfStockCount",
+          "lowStockCount"
+        ],
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "totalProducts": {
+            "type": "integer",
+            "description": "Number of active products",
+            "example": 120
+          },
+          "totalUnitsInStock": {
+            "type": "integer",
+            "example": 4350
+          },
+          "totalInventoryValue": {
+            "type": "number",
+            "format": "float",
+            "example": 128450.75
+          },
+          "outOfStockCount": {
+            "type": "integer",
+            "example": 4
+          },
+          "lowStockCount": {
+            "type": "integer",
+            "example": 11
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "limit": {
+            "type": "integer",
+            "example": 10
+          },
+          "total": {
+            "type": "integer",
+            "description": "Total number of matching items",
+            "example": 120
+          },
+          "totalPages": {
+            "type": "integer",
+            "example": 12
+          }
+        }
+      },
+      "ProductList": {
+        "type": "object",
+        "required": [
+          "data",
+          "pagination"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "status",
+          "error",
+          "message"
+        ],
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "HTTP status code",
+            "example": 404
+          },
+          "error": {
+            "type": "string",
+            "description": "Short name of the error",
+            "example": "Not Found"
+          },
+          "message": {
+            "type": "string",
+            "description": "Clear explanation of what went wrong",
+            "example": "Product prod_123abc was not found"
+          },
+          "details": {
+            "type": "array",
+            "description": "Field-level problems, when there are any",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "example": "price"
+                },
+                "issue": {
+                  "type": "string",
+                  "example": "must be greater than 0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is invalid, for example a validation rule was broken",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 400,
+              "error": "Bad Request",
+              "message": "Validation failed",
+              "details": [
+                {
+                  "field": "price",
+                  "issue": "must be greater than 0"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "The JWT is missing, expired or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 401,
+              "error": "Unauthorized",
+              "message": "A valid JWT is required"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The product does not exist",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 404,
+              "error": "Not Found",
+              "message": "Product prod_123abc was not found"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The SKU is already used by another product",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 409,
+              "error": "Conflict",
+              "message": "SKU WBH-001 already exists"
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "Rate limit of 100 requests per minute exceeded",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before trying again",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 429,
+              "error": "Too Many Requests",
+              "message": "Rate limit of 100 requests per minute exceeded"
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "Unexpected server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "status": 500,
+              "error": "Internal Server Error",
+              "message": "Something went wrong on the server"
+            }
+          }
+        }
+      }
+    }
+  }
+}
