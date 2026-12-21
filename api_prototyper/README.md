@@ -1,6 +1,6 @@
 # API Prototyper
 
-Rapid prototyping of a REST API with AI tools: from requirements to an OpenAPI specification, working endpoints, tests, and documentation.
+Rapid prototyping of a REST API with AI tools. This module takes an Inventory API from requirements to a complete OpenAPI 3.0 specification.
 
 ## Project
 
