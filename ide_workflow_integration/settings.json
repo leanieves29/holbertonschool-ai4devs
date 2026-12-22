@@ -1,0 +1,13 @@
+{
+  "github.copilot.enable": {
+    "python": true,
+    "javascript": true
+  },
+  "[python]": {
+    "editor.tabSize": 4
+  },
+  "[javascript]": {
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
