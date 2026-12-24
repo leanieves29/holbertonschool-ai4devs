@@ -9,7 +9,7 @@ GitHub Copilot, built into Visual Studio Code 1.151.1 on WSL (Ubuntu).
 - Python uses 4-space indentation.
 - JavaScript uses 2-space indentation and Prettier.
 
-This copy is for documentation. VS Code does not apply it from this folder.
+A copy is in the project root as `settings.json`, as the task asks. Both copies are for documentation: VS Code only applies workspace settings from `.vscode/settings.json`.
 
 ## Language Rules
 - Python: `.github/instructions/python.instructions.md`
