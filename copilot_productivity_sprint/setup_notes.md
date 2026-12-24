@@ -110,7 +110,7 @@ Verify that GitHub Copilot is available and functioning correctly in Visual Stud
 
 ### Functional Test
 
-The following prompt will be used to test Copilot:
+The following prompt was used to test Copilot:
 
 ```text
 Write a Python function that adds two numbers.
