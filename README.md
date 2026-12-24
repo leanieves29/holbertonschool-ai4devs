@@ -35,6 +35,9 @@ Through these modules, I wanted to learn how to use AI as a tool to strengthen m
 | [architecture_blueprint_assistant](./architecture_blueprint_assistant) | Designs monolithic and microservices architectures for the same application concept, compares the trade-offs, and delivers a final blueprint. | Architecture diagrams, trade-off analysis, data modeling, decision records |
 | [ui_mockup_from_text](./ui_mockup_from_text) | Describes a UI concept in text, generates mockups with AI design tools, iterates on them, and evaluates usability. | Text-to-UI generation, iteration, usability heuristics, prompt logs |
 | [api_prototyper](./api_prototyper) | Defines the requirements of an Inventory REST API and generates its OpenAPI 3.0 specification (YAML and JSON) with AI, including JWT authentication, error handling and pagination. | API requirements, OpenAPI 3.0, JWT authentication, pagination, error handling |
+| [copilot_productivity_sprint](./copilot_productivity_sprint) | Sets up benchmark tasks to compare coding with and without GitHub Copilot. | Benchmark design, environment documentation |
+| [ide_workflow_integration](./ide_workflow_integration) | Integrates an AI assistant into VS Code, starting from a workflow baseline. | IDE configuration, instruction files, AI code review |
+| [legacy_code_interpreter](./legacy_code_interpreter) | Uses AI to analyze jQuery 1.12.4 and assess its risks. | Code reading, explanation, risk assessment |
 
 Each module folder has its own README with details and a file index.
 
@@ -50,7 +53,11 @@ holbertonschool-ai4devs/
 ├── ai_specification_writer/           # Product idea to specification
 ├── architecture_blueprint_assistant/  # Monolith vs microservices design
 ├── ui_mockup_from_text/               # Text to UI mockups
-└── api_prototyper/                    # REST API requirements and OpenAPI specification
+├── api_prototyper/                    # REST API requirements and OpenAPI specification
+├── copilot_productivity_sprint/       # Copilot benchmark setup
+├── ide_workflow_integration/          # AI assistant in VS Code
+├── legacy_code_interpreter/           # jQuery 1.12.4 analysis
+└── settings.json                      # Copy of the editor settings
 ```
 
 ---
